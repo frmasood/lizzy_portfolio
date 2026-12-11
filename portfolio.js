@@ -307,7 +307,8 @@ function renderPaintings(gallery) {
     });
     const works = filter.id === "all" ? paintings : paintings.filter(item => item.series.includes(filter.id));
     const figures = works.map((item, index) => {
-      const mediaLine = [item.medium, item.size].filter(Boolean).join(" · ");
+      const worksLabel = item.workCount ? item.workCount + " works" : "";
+      const mediaLine = [worksLabel, item.medium, item.size].filter(Boolean).join(" / ");
       const figure = artworkFigure(item, "art", { mediaLine, lazy: index >= 5, open });
       figure.style.setProperty("--cover-ratio", item.width / item.height);
       return figure;
