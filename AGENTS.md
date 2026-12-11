@@ -6,12 +6,12 @@ This repo is Lizzy's personal portfolio website. Lizzy (GitHub: `LizzyLisland`) 
 
 - It is a plain static site: HTML, CSS, JS and images. There is no build step, framework, or package manager.
 - GitHub Pages serves the `main` branch from the repo root. **Every push to `main` goes live** within about a minute.
-- The live URL is currently https://frmasood.github.io/lizzy_portfolio/. A custom domain will be added later.
+- The live URL is https://lizzyli.art/ (custom domain, set by the `CNAME` file). Until DNS finishes propagating, use https://frmasood.github.io/lizzy_portfolio/.
 - `.nojekyll` turns off GitHub's Jekyll processing. Do not delete it.
 
 ## Rules
 
-1. **Use relative paths only** (`images/me.jpg`, `css/style.css`), never root-absolute ones (`/images/me.jpg`). The site currently lives under the `/lizzy_portfolio/` subpath, so absolute paths break there. Relative paths keep working after the custom domain is added.
+1. **Use relative paths only** (`images/me.jpg`, `css/style.css`), never root-absolute ones (`/images/me.jpg`). The same files are served both at the domain root and under the `/lizzy_portfolio/` subpath on github.io, and only relative paths work in both places.
 2. **Do not create, edit, or delete a `CNAME` file**, or change any Pages or domain settings. `frmasood` manages the domain.
 3. **Check with Lizzy before pushing.** Show her what changed (a summary plus a local preview) and push only after she says yes.
 4. **Keep images light.** Resize photos to at most ~2000px on the long edge and aim for under ~500 KB each. Avoid committing files over 10 MB. Never commit videos; embed them from YouTube or Vimeo instead.
