@@ -315,7 +315,7 @@ button { font: inherit; color: inherit; }
 
 .art-gallery {
   --art-gap: clamp(14px, 1.8vw, 30px);
-  --portrait-width: calc((100% - 4 * var(--art-gap)) / 5);
+  --portrait-width: calc((100% - 4 * var(--art-gap)) / 5 * 740 / 840);
   /* Keep the established 3:4 reference height, capped so the widest cover fits. */
   --cover-height: min(calc(var(--portrait-width) / .75), calc(100% / var(--widest-cover-ratio)));
   display: flex;
