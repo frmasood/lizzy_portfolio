@@ -210,8 +210,12 @@ function createPaintingViewer() {
     picture.alt = photo.alt || title.textContent;
     picture.src = "assets/art/" + photo.file;
     count.textContent = (index + 1) + " / " + photos.length;
-    earlier.replaceChildren(...thumbnails.slice(0, index));
-    later.replaceChildren(...thumbnails.slice(index + 1));
+    const previousThumbnails = thumbnails.slice(0, index);
+    const nextThumbnails = thumbnails.slice(index + 1);
+    earlier.style.setProperty("--thumbnail-count", previousThumbnails.length);
+    later.style.setProperty("--thumbnail-count", nextThumbnails.length);
+    earlier.replaceChildren(...previousThumbnails);
+    later.replaceChildren(...nextThumbnails);
     if (hadThumbnailFocus) picture.focus({ preventScroll: true });
   }
 
@@ -280,6 +284,9 @@ function createPaintingViewer() {
 }
 
 function renderPaintings(gallery) {
+  const widestCoverRatio = Math.max(...paintings.map(item => item.width / item.height));
+  gallery.style.setProperty("--widest-cover-ratio", widestCoverRatio);
+
   const seriesBar = document.querySelector("#series");
   const status = document.querySelector("#gallery-status");
   const captionNote = document.querySelector(".caption-note");
@@ -301,7 +308,9 @@ function renderPaintings(gallery) {
     const works = filter.id === "all" ? paintings : paintings.filter(item => item.series.includes(filter.id));
     const figures = works.map((item, index) => {
       const mediaLine = [item.medium, item.size].filter(Boolean).join(" · ");
-      return artworkFigure(item, "art", { mediaLine, lazy: index >= 5, open });
+      const figure = artworkFigure(item, "art", { mediaLine, lazy: index >= 5, open });
+      figure.style.setProperty("--cover-ratio", item.width / item.height);
+      return figure;
     });
     gallery.replaceChildren(...figures);
     captionNote.hidden = !works.length;
