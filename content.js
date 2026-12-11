@@ -3,6 +3,7 @@ const series = [
   { id: "wander-notes", name: "Wander Notes" },
   { id: "furball", name: "The Multiverse of Furball" },
   { id: "small-world", name: "Small World" },
+  { id: "megalophobia", name: "Megalophobia" },
 ];
 
 function mobileThemeSection({ id, label, width, height, screenSuffix = "-web.jpg" }) {
@@ -474,6 +475,36 @@ const paintings = [
       },
     ],
     series: ["small-world"],
+  },
+  {
+    file: "arrival.webp",
+    title: "Arrival",
+    medium: "Oil",
+    size: "70 × 50 cm",
+    width: 1624,
+    height: 1126,
+    alt: "A vast dark shape looms above a green horizon and banks of blue clouds.",
+    series: ["megalophobia"],
+  },
+  {
+    file: "false-dawn.webp",
+    title: "False Dawn",
+    medium: "Oil",
+    size: "80 × 60 cm",
+    width: 2000,
+    height: 1490,
+    alt: "An orange disk glows through red haze above dark hills beneath a green sky.",
+    series: ["megalophobia"],
+  },
+  {
+    file: "something-blinked.webp",
+    title: "Something Blinked",
+    medium: "Oil",
+    size: "70 × 50 cm",
+    width: 2000,
+    height: 1366,
+    alt: "Small red lights punctuate a dark landscape beneath a hazy teal sky streaked with fine lines.",
+    series: ["megalophobia"],
   },
   {
     file: "prague.jpg",
